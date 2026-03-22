@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charles Squad Report &mdash; C&amp;K Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Design Tokens ─────────────────────────────────────────── */
+    :root {
+      --color-black:     #000000;
+      --color-white:     #FFFFFF;
+      --color-tan:       #B09E85;
+      --font-display:    'Cormorant Garamond', Georgia, serif;
+      --font-body:       'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --header-height:   56px;
+      --transition-fast: 150ms ease;
+    }
+
+    /* ─── Reset & Full-Screen Layout ────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      height: -webkit-fill-available;
+      overflow: hidden;
+      background: #111;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── Fixed Header ───────────────────────────────────────────── */
+    .report-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: var(--color-black);
+      border-bottom: 1px solid #1A1A1A;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+
+    /* Back link — left */
+    .back-link {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 100px;
+      transition: color var(--transition-fast);
+    }
+
+    .back-link:hover { color: var(--color-tan); }
+
+    .back-arrow {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* Report title — centred */
+    .report-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 15px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-white);
+      text-align: center;
+      flex: 1;
+    }
+
+    /* Spacer — right (mirrors back-link width to keep title truly centred) */
+    .header-spacer {
+      min-width: 100px;
+    }
+
+    /* ─── Report Container — fills below header ───────────────────── */
+    .report-container {
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+
+    .report-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* ─── Placeholder state (shown before iframe loads) ─────────── */
+    .report-placeholder {
+      width: 100%;
+      height: 100%;
+      background: #0F0F0F;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #555;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+    }
+
+    .placeholder-icon {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    /* ─── Responsive ─────────────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .report-title { font-size: 11px; letter-spacing: 0.12em; }
+      .back-link span:not(.back-arrow) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Header ──────────────────────────────────────────────── -->
+  <header class="report-header">
+    <a href="index.html" class="back-link">
+      <span class="back-arrow">←</span>
+      <span>Back</span>
+    </a>
+    <h1 class="report-title">Charles Squad Report</h1>
+    <div class="header-spacer" aria-hidden="true"></div>
+  </header>
+
+  <!-- ─── Report Viewer ────────────────────────────────────────── -->
+  <main class="report-container">
+
+    <!--
+    ══════════════════════════════════════════════════════════════════
+    HOW TO EMBED YOUR POWER BI REPORT
+    ══════════════════════════════════════════════════════════════════
+
+    STEP 1 — Open your report in Power BI Service:
+      Go to https://app.powerbi.com and open "Charles Squad Report"
+
+    STEP 2 — Get the embed URL:
+      Click  File  →  Embed report  →  Website or portal
+
+    STEP 3 — Copy the src value:
+      In the dialog that appears, find the iframe code. It looks like:
+        <iframe src="https://app.powerbi.com/reportEmbed?reportId=...&autoAuth=true" ...>
+      Copy ONLY the URL inside src="..."
+
+    STEP 4 — Replace the placeholder below:
+      Replace the entire value of the src attribute on the <iframe> tag below
+      with the URL you copied in Step 3.
+
+    EXAMPLE of what the final URL looks like:
+      https://app.powerbi.com/reportEmbed?reportId=abc12345-xxxx-xxxx-xxxx-xxxxxxxxxxxx&autoAuth=true&ctid=your-tenant-id
+
+    NOTE: Viewers must be signed in to their Microsoft 365 account.
+    Since this portal is accessed via SharePoint, the existing M365 session
+    is used automatically — no extra login prompt for org members.
+    ══════════════════════════════════════════════════════════════════
+    -->
+
+    <iframe
+      src="https://app.powerbi.com/reportEmbed?reportId=455c9735-fa2b-435e-a45f-3b2e0f8226d7&appId=70498ac8-7ad2-4215-bb13-6b09bc49c044&autoAuth=true&ctid=91102694-da46-42b1-8eab-608c2550e73b&actionBarEnabled=true&reportCopilotInEmbed=true"
+      frameborder="0"
+      allowFullScreen="true"
+      title="Charles Squad Report — Power BI">
+    </iframe>
+
+  </main>
+
+</body>
+</html>
